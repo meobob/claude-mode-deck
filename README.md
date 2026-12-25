@@ -1,5 +1,35 @@
 # Claude Code on a stream deck — indicators for Ajazz AKP03E / OpenDeck
 
+> **This project is no longer developed.** It was last tested on the device in
+> August 2026 (`v0.2.0`), and it stays here as it was, under GPL-3.0. Issues and
+> pull requests may go unanswered: feel free to fork it.
+>
+> The documentation was not fully updated after the last changes. Known errors:
+>
+> - **README, "One session at a time":** no longer true. Since `v0.2.0` there is
+>   one state file per session, as described in "How it works".
+> - **README, "Installation":** the manual steps install only the permission-mode
+>   hook, and the check reads `~/.claude/cc-mode.json`, which is no longer
+>   written. Use `./scripts/installa.sh`, which installs both hooks and the
+>   plugin.
+> - **README, "Structure":** the file tree is incomplete.
+> - **`INSTALL.md`, phase 2:** do not run `opendeck --version`. That option does
+>   not exist: the command starts OpenDeck and does not return. On Debian-based
+>   systems use `dpkg-query -W opendeck`.
+> - **`INSTALL.md`, phase 3:** it mentions version 0.8.1 of the AKP03 plugin; this
+>   project was tested with 0.10.1.
+> - **`INSTALL.md`, uninstalling:** restoring the latest backup can leave
+>   `cc-mode.mjs` registered after its file has been deleted. Remove every entry
+>   that mentions `cc-mode.mjs` or `cc-activity.mjs` from
+>   `~/.claude/settings.json` by hand. `install-hook.sh` has no uninstall option:
+>   it ignores options it does not know, and installs.
+> - **`docs/CONTEXT.md` and `docs/PROMPT.md`:** the first stops at 14 August 2026,
+>   and the second tells Claude Code to rely on it. Do not use them as
+>   instructions.
+>
+> What this repository says about Claude Code was observed in August 2026 and may
+> have changed since.
+
 Two keys on your stream deck show what Claude Code is doing. One shows the
 active **permission mode** by colour and shape, and pressing it sends
 `Shift+Tab` to the focused window, so the same key both shows the mode and
